@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برنامج الاحتفاء باليوم العالمي للغة العربية | متوسطة أم حبيبة وابتدائية قايم العرب</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri & Tajawal / Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF7EE',
+            emerald: {
+              DEFAULT: '#1B5E42',
+              dark: '#144A33',
+              light: '#2A7A58'
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              dark: '#A47E3B',
+              light: '#DFC388'
+            }
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            calligraphy: ['Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FBF7EE;
+      color: #1A2B24;
+      overflow-x: hidden;
+    }
+
+    /* خلفية زخرفية عربية هادئة */
+    .arabesque-pattern {
+      background-color: #FBF7EE;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(27, 94, 66, 0.09) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.04) 0px, rgba(197, 160, 89, 0.04) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(27, 94, 66, 0.03) 0px, rgba(27, 94, 66, 0.03) 1px, transparent 1px, transparent 28px);
+    }
+
+    .poster-frame {
+      border: 2px solid #C5A059;
+      box-shadow:
+        0 0 0 6px #FBF7EE,
+        0 0 0 8px rgba(27, 94, 66, 0.25),
+        0 20px 45px -15px rgba(20, 74, 51, 0.18);
+    }
+
+    .certificate-frame {
+      background:
+        radial-gradient(circle at top right, rgba(197, 160, 89, 0.12), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(27, 94, 66, 0.08), transparent 45%),
+        #FFFFFF;
+      border: 3px double #C5A059;
+      box-shadow: inset 0 0 0 6px #FBF7EE, inset 0 0 0 8px rgba(27, 94, 66, 0.35);
+    }
+
+    .category-card {
+      transition: all 0.25s ease;
+    }
+    .category-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .print-certificate-area {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="arabesque-pattern min-h-screen flex flex-col">
+
+  <!-- شريط التنقل العلوي -->
+  <nav class="no-print sticky top-0 z-40 bg-emerald-dark/95 backdrop-blur border-b border-gold/40 text-cream shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gold/20 border border-gold flex items-center justify-center font-calligraphy text-xl font-bold text-gold-light">
+          ض
+        </div>
+        <div class="leading-tight">
+          <p class="text-sm font-bold text-cream">منصة اليوم العالمي للغة العربية</p>
+          <p class="text-[11px] text-gold-light">إبداعات الحاسب والتقنية • ١٨ ديسمبر</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="tabStudentBtn" type="button" onclick="switchTab('student')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-gold text-emerald-dark shadow">
+          بوابة الطالبة
+        </button>
+        <button id="tabTeacherBtn" type="button" onclick="switchTab('teacher')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald text-cream border border-gold/40 hover:bg-emerald-light">
+          لوحة متابعة المعلمة
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- الترويسة الرسمية -->
+  <header class="no-print max-w-6xl w-full mx-auto px-4 pt-6 pb-4">
+    <div class="poster-frame bg-cream/95 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <!-- زخارف جانبية -->
+      <svg class="hidden md:block absolute top-0 right-0 w-32 h-32 text-gold/20 pointer-events-none" viewBox="0 0 120 120" fill="none">
+        <path d="M0 0 H120 C65 0 0 65 0 120 Z" fill="currentColor" />
+        <path d="M12 12 H88 C52 12 12 52 12 88 Z" stroke="#1B5E42" stroke-opacity="0.3" stroke-width="2" />
+      </svg>
+      <svg class="hidden md:block absolute bottom-0 left-0 w-32 h-32 text-emerald/10 pointer-events-none rotate-180" viewBox="0 0 120 120" fill="none">
+        <path d="M0 0 H120 C65 0 0 65 0 120 Z" fill="currentColor" />
+      </svg>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-gold/40 pb-5">
+        <div class="text-center md:text-right space-y-1">
+          <p class="text-sm font-extrabold text-emerald">المملكة العربية السعودية</p>
+          <p class="text-xs sm:text-sm font-bold text-gray-700">وزارة التعليم — إدارة تعليم جازان</p>
+          <p class="text-xs sm:text-sm font-extrabold text-gold-dark">متوسطة أم حبيبة وابتدائية قايم العرب</p>
+        </div>
+
+        <div class="text-center max-w-xl">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald text-cream text-xs font-bold mb-2 shadow-sm">
+            <span>١٨ ديسمبر</span>
+            <span class="text-gold-light">✦</span>
+            <span>إبداعات الحاسب والتقنية</span>
+          </div>
+          <h1 class="font-calligraphy text-3xl sm:text-5xl font-bold text-emerald-dark leading-tight">
+            برنامج الاحتفاء باليوم العالمي للغة العربية
+          </h1>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2">
+          <div class="w-12 h-12 rounded-2xl bg-emerald/10 border border-gold/60 flex items-center justify-center font-calligraphy text-2xl font-bold text-emerald">
+            ض
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/60 flex items-center justify-center font-calligraphy text-2xl font-bold text-gold-dark">
+            ع
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-5 text-center text-sm sm:text-lg font-bold text-emerald-dark leading-relaxed max-w-3xl mx-auto">
+        أهلاً بكنّ بناتي طالبات الصف الأول والثاني متوسط، يسعدني أن أرى إبداعاتكنّ في الاحتفاء بجمال لغتنا العربية باستخدام برامج الحاسب والتقنية!
+      </p>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-4 flex-1 space-y-6">
+
+    <!-- صندوق التنبيهات (بديل آمن لـ alert) -->
+    <div id="alertBox" class="no-print hidden rounded-2xl px-4 py-3 text-sm font-bold border shadow-sm transition" role="alert"></div>
+
+    <!-- =========================
+         واجهة الطالبة (النموذج + الشهادة)
+         ========================= -->
+    <section id="studentSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- نموذج إرفاق المشاركة -->
+      <form id="submissionForm" class="no-print lg:col-span-7 bg-white/95 rounded-3xl border border-gold/50 shadow-lg p-5 sm:p-7 space-y-5" novalidate>
+        <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-emerald-dark">إرفاق مشاركتكِ الرقمية</h2>
+            <p class="text-xs text-gray-500 mt-0.5">املئي بياناتكِ واختاري المسار التقني ثم أرفقي ملف العمل أو رابطه</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-cream border border-gold/50 text-xs font-bold text-gold-dark">
+            حفظ فوري
+          </span>
+        </div>
+
+        <!-- الاسم الثلاثي والصف -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-emerald-dark mb-1.5">
+              الاسم الثلاثي للطالبة <span class="text-red-600">*</span>
+            </label>
+            <input
+              id="studentName"
+              type="text"
+              required
+              placeholder="مثال: سارة أحمد محمد"
+              class="w-full rounded-2xl border border-gold/50 bg-cream/60 px-4 py-2.5 text-sm focus:outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/15"
+            />
+          </div>
+
+          <div>
+            <label for="studentClass" class="block text-sm font-bold text-emerald-dark mb-1.5">
+              الصف الدراسي <span class="text-red-600">*</span>
+            </label>
+            <select
+              id="studentClass"
+              required
+              class="w-full rounded-2xl border border-gold/50 bg-cream/60 px-4 py-2.5 text-sm font-medium focus:outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/15"
+            >
+              <option value="أول متوسط">أول متوسط</option>
+              <option value="ثاني متوسط أ">ثاني متوسط أ</option>
+              <option value="ثاني متوسط ج">ثاني متوسط ج</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- المسارات الرقمية الأربعة -->
+        <div>
+          <span class="block text-sm font-bold text-emerald-dark mb-2">
+            اختاري مسار المشاركة <span class="text-red-600">*</span>
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="categoryGrid">
+            <label class="category-card cursor-pointer rounded-2xl border-2 border-[#E4D9BE] bg-cream/50 p-3.5 flex items-start gap-3 has-[:checked]:border-emerald has-[:checked]:bg-emerald/5">
+              <input type="radio" name="category" value="تصميم رقمي / إنفوجرافيك" class="sr-only" checked />
+              <span class="text-2xl shrink-0 mt-0.5">🎨</span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-emerald-dark leading-snug">تصميم رقمي / إنفوجرافيك</p>
+                <p class="text-[11px] text-gray-600 mt-0.5">باستخدام Canva، PowerPoint، أو برامج التصميم</p>
+              </div>
+            </label>
+
+            <label class="category-card cursor-pointer rounded-2xl border-2 border-[#E4D9BE] bg-cream/50 p-3.5 flex items-start gap-3 has-[:checked]:border-emerald has-[:checked]:bg-emerald/5">
+              <input type="radio" name="category" value="مونتاج فيديو أو عرض تفاعلي" class="sr-only" />
+              <span class="text-2xl shrink-0 mt-0.5">🎬</span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-emerald-dark leading-snug">مونتاج فيديو أو عرض تفاعلي</p>
+                <p class="text-[11px] text-gray-600 mt-0.5">باستخدام CapCut، iMovie، أو غيرها</p>
+              </div>
+            </label>
+
+            <label class="category-card cursor-pointer rounded-2xl border-2 border-[#E4D9BE] bg-cream/50 p-3.5 flex items-start gap-3 has-[:checked]:border-emerald has-[:checked]:bg-emerald/5">
+              <input type="radio" name="category" value="برمجة وتقنية إبداعية" class="sr-only" />
+              <span class="text-2xl shrink-0 mt-0.5">💻</span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-emerald-dark leading-snug">برمجة وتقنية إبداعية</p>
+                <p class="text-[11px] text-gray-600 mt-0.5">رسوم، قصص، أو مشاريع برمجية مثل بايثون أو سكراتش</p>
+              </div>
+            </label>
+
+            <label class="category-card cursor-pointer rounded-2xl border-2 border-[#E4D9BE] bg-cream/50 p-3.5 flex items-start gap-3 has-[:checked]:border-emerald has-[:checked]:bg-emerald/5">
+              <input type="radio" name="category" value="بطاقة تهنئة أو لوحة فنية رقمية" class="sr-only" />
+              <span class="text-2xl shrink-0 mt-0.5">🖼️</span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-emerald-dark leading-snug">بطاقة تهنئة أو لوحة فنية رقمية</p>
+                <p class="text-[11px] text-gray-600 mt-0.5">تعبّر عن جمال الحرف العربي</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- عنوان المشاركة ووصف الفكرة والبرنامج -->
+        <div class="space-y-4">
+          <div>
+            <label for="projectTitle" class="block text-sm font-bold text-emerald-dark mb-1.5">
+              عنوان المشاركة <span class="text-red-600">*</span>
+            </label>
+            <input
+              id="projectTitle"
+              type="text"
+              required
+              placeholder="مثال: جمال حرف الضاد بتقنية العرض التفاعلي"
+              class="w-full rounded-2xl border border-gold/50 bg-cream/60 px-4 py-2.5 text-sm focus:outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/15"
+            />
+          </div>
+
+          <div>
+            <label for="projectDesc" class="block text-sm font-bold text-emerald-dark mb-1.5">
+              وصف مختصر للفكرة والبرنامج المستخدم
+            </label>
+            <textarea
+              id="projectDesc"
+              rows="2"
+              placeholder="اذكري فكرة العمل والبرنامج المستخدم (مثل: Canva، Scratch، CapCut، PowerPoint...)"
+              class="w-full rounded-2xl border border-gold/50 bg-cream/60 px-4 py-2.5 text-sm focus:outline-none focus:border-emerald focus:ring-2 focus:ring-emerald/15"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- إرفاق ملف أو رابط خارجي -->
+        <div class="space-y-3">
+          <label class="block text-sm font-bold text-emerald-dark">
+            إرفاق ملف المشاركة (صورة، فيديو، أو PDF) أو رابط خارجي
+          </label>
+
+          <div id="dropZone" class="rounded-2xl border-2 border-dashed border-gold bg-cream/70 hover:bg-cream transition p-5 text-center cursor-pointer">
+            <input id="fileInput" type="file" accept="image/*,video/*,.pdf" class="hidden" />
+            <div class="space-y-1">
+              <div class="text-3xl">📎</div>
+              <p class="text-sm font-bold text-emerald-dark">اضغطي لاختيار الملف أو اسحبيه إلى هنا</p>
+              <p class="text-[11px] text-gray-500">يدعم الصور والفيديو وملفات PDF (يفضّل أقل من 6 ميجابايت للمعاينة المحلية)</p>
+            </div>
+          </div>
+
+          <!-- معاينة الملف المباشرة -->
+          <div id="filePreviewBox" class="hidden rounded-2xl border border-gold/40 bg-cream/60 p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span id="fileNameBadge" class="text-xs font-bold text-emerald-dark truncate"></span>
+              <button type="button" onclick="clearSelectedFile()" class="text-xs font-bold text-red-700 hover:underline shrink-0">
+                إزالة الملف
+              </button>
+            </div>
+            <div id="filePreviewContent" class="flex justify-center"></div>
+          </div>
+
+          <div>
+            <label for="externalLink" class="block text-xs font-bold text-gray-600 mb-1">
+              أو أضيفي رابطاً خارجياً للمشروع (اختياري — Google Drive / Canva / Scratch / YouTube)
+            </label>
+            <input
+              id="externalLink"
+              type="url"
+              dir="ltr"
+              placeholder="https://..."
+              class="w-full rounded-2xl border border-gold/40 bg-cream/50 px-4 py-2 text-xs text-left focus:outline-none focus:border-emerald"
+            />
+          </div>
+        </div>
+
+        <!-- زر الإرسال -->
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-emerald hover:bg-emerald-dark text-cream font-extrabold py-3.5 px-6 shadow-md transition flex items-center justify-center gap-2 text-base"
+        >
+          <span>إرسال المشاركة واستخراج شهادة الشكر والإيصال</span>
+          <span>✨</span>
+        </button>
+      </form>
+
+      <!-- الشهادة الرقمية وإيصال المشاركة الفوري -->
+      <aside class="lg:col-span-5 print-certificate-area space-y-4">
+        <div id="certificateCard" class="certificate-frame rounded-3xl p-6 sm:p-7 text-center relative overflow-hidden">
+          <div class="space-y-1 border-b border-gold/40 pb-3">
+            <p class="text-[11px] font-bold text-gold-dark">وزارة التعليم — إدارة تعليم جازان</p>
+            <p class="text-xs font-extrabold text-emerald">متوسطة أم حبيبة وابتدائية قايم العرب</p>
+          </div>
+
+          <!-- حالة ما قبل الإرسال -->
+          <div id="certEmptyState" class="py-10 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center text-3xl">
+              🏆
+            </div>
+            <h3 class="font-calligraphy text-2xl font-bold text-emerald-dark">شهادة شكر وتقدير وإيصال مشاركة</h3>
+            <p class="text-xs text-gray-600 leading-relaxed max-w-xs mx-auto">
+              بمجرد إرسال مشاركتكِ من النموذج، ستصدر لكِ هنا شهادة شكر رقمية فورية باسمكِ مع رقم إيصال وإمكانية الطباعة والمشاركة عبر واتساب.
+            </p>
+          </div>
+
+          <!-- حالة ما بعد الإرسال -->
+          <div id="certFilledState" class="hidden pt-5 space-y-4">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-emerald text-cream text-[11px] font-bold mb-2">
+                إيصال رقم: <span id="certReceiptId" dir="ltr"></span>
+              </span>
+              <h3 class="font-calligraphy text-3xl font-bold text-emerald-dark">شهادة شكر وتقدير</h3>
+              <p class="text-xs text-gold-dark font-bold mt-1">تُمنح هذه الشهادة للطالبة المبدعة:</p>
+            </div>
+
+            <div class="py-2 border-y border-dashed border-gold/60">
+              <p id="certStudentName" class="font-calligraphy text-2xl sm:text-3xl font-bold text-emerald"></p>
+              <p id="certStudentClass" class="text-xs font-bold text-gray-600 mt-1"></p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+              تقديراً لمشاركتها المتميزة في <strong>برنامج الاحتفاء باليوم العالمي للغة العربية (١٨ ديسمبر)</strong> ضمن مسار:
+              <br />
+              <span id="certCategory" class="font-extrabold text-emerald-dark"></span>
+              <br />
+              بعنوان: «<span id="certProjectTitle" class="font-bold text-gold-dark"></span>»
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-gold/30 text-[11px]">
+              <div>
+                <p class="text-gray-500 font-medium">بإشراف المعلمة</p>
+                <p class="font-extrabold text-emerald-dark mt-0.5">بدريه غزواني</p>
+              </div>
+              <div>
+                <p class="text-gray-500 font-medium">وبمتابعة مديرة المدرسة</p>
+                <p class="font-extrabold text-emerald-dark mt-0.5">فاطمة عبد الفتاح</p>
+              </div>
+            </div>
+
+            <p id="certDate" class="text-[10px] text-gray-400 pt-1"></p>
+
+            <div class="no-print flex flex-col sm:flex-row gap-2.5 pt-2">
+              <button type="button" onclick="window.print()" class="flex-1 rounded-xl bg-gold hover:bg-gold-dark text-white font-bold py-2.5 px-4 text-xs shadow transition">
+                طباعة الإيصال / حفظ PDF
+              </button>
+              <button type="button" id="certWhatsAppBtn" class="flex-1 rounded-xl bg-emerald hover:bg-emerald-dark text-cream font-bold py-2.5 px-4 text-xs shadow transition">
+                مشاركة عبر واتساب
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =========================
+         لوحة متابعة المعلمة
+         ========================= -->
+    <section id="teacherSection" class="no-print hidden space-y-6">
+      <!-- بطاقات الإحصائيات -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3" id="statsGrid">
+        <!-- تُبنى ديناميكياً عبر JavaScript -->
+      </div>
+
+      <!-- أدوات الإدارة والتصفية -->
+      <div class="bg-white/95 rounded-3xl border border-gold/50 shadow-lg p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold/25 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-emerald-dark">لوحة متابعة المعلمة</h2>
+            <p class="text-xs text-gray-500 mt-0.5">استعراض المشاركات، التصفية حسب الصف أو المسار، وتصدير السجل</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-emerald text-cream text-xs font-bold hover:bg-emerald-dark transition">
+              تصدير JSON
+            </button>
+            <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-gold text-white text-xs font-bold hover:bg-gold-dark transition">
+              تصدير CSV
+            </button>
+            <button type="button" onclick="clearAllSubmissions()" class="px-3.5 py-2 rounded-xl border border-red-300 text-red-700 text-xs font-bold hover:bg-red-50 transition">
+              مسح السجل
+            </button>
+          </div>
+        </div>
+
+        <!-- فلاتر البحث والصف والمسار -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            id="teacherSearch"
+            type="text"
+            oninput="renderTeacherDashboard()"
+            placeholder="بحث باسم الطالبة أو عنوان المشاركة..."
+            class="rounded-xl border border-gold/40 bg-cream/60 px-3.5 py-2 text-xs focus:outline-none focus:border-emerald"
+          />
+          <select id="filterClass" onchange="renderTeacherDashboard()" class="rounded-xl border border-gold/40 bg-cream/60 px-3.5 py-2 text-xs font-medium focus:outline-none focus:border-emerald">
+            <option value="all">جميع الصفوف</option>
+            <option value="أول متوسط">أول متوسط</option>
+            <option value="ثاني متوسط أ">ثاني متوسط أ</option>
+            <option value="ثاني متوسط ج">ثاني متوسط ج</option>
+          </select>
+          <select id="filterCategory" onchange="renderTeacherDashboard()" class="rounded-xl border border-gold/40 bg-cream/60 px-3.5 py-2 text-xs font-medium focus:outline-none focus:border-emerald">
+            <option value="all">جميع المسارات الرقمية</option>
+            <option value="تصميم رقمي / إنفوجرافيك">تصميم رقمي / إنفوجرافيك</option>
+            <option value="مونتاج فيديو أو عرض تفاعلي">مونتاج فيديو أو عرض تفاعلي</option>
+            <option value="برمجة وتقنية إبداعية">برمجة وتقنية إبداعية</option>
+            <option value="بطاقة تهنئة أو لوحة فنية رقمية">بطاقة تهنئة أو لوحة فنية رقمية</option>
+          </select>
+        </div>
+
+        <!-- عرض المشاركات -->
+        <div id="teacherEntriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل الرسمي -->
+  <footer class="no-print max-w-6xl w-full mx-auto px-4 pt-4 pb-8">
+    <div class="rounded-3xl bg-cream border border-gold/50 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-bold text-emerald-dark shadow-sm">
+      <span>بإشراف المعلمة: بدريه غزواني</span>
+      <span class="hidden sm:inline text-gold">✦</span>
+      <span>وبمتابعة مديرة المدرسة: فاطمة عبد الفتاح</span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'arabic_day_tech_submissions_v2';
+    const MAX_FILE_BYTES = 6 * 1024 * 1024; // 6 MB
+
+    const CATEGORIES = [
+      'تصميم رقمي / إنفوجرافيك',
+      'مونتاج فيديو أو عرض تفاعلي',
+      'برمجة وتقنية إبداعية',
+      'بطاقة تهنئة أو لوحة فنية رقمية'
+    ];
+
+    let selectedFile = null; // { name, type, size, dataUrl }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupDropZone();
+      document.getElementById('submissionForm').addEventListener('submit', handleSubmit);
+      renderTeacherDashboard();
+    });
+
+    // التبديل بين بوابة الطالبة ولوحة المعلمة
+    function switchTab(tab) {
+      const studentSec = document.getElementById('studentSection');
+      const teacherSec = document.getElementById('teacherSection');
+      const btnStudent = document.getElementById('tabStudentBtn');
+      const btnTeacher = document.getElementById('tabTeacherBtn');
+
+      if (tab === 'teacher') {
+        studentSec.classList.add('hidden');
+        teacherSec.classList.remove('hidden');
+        btnTeacher.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-gold text-emerald-dark shadow';
+        btnStudent.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald text-cream border border-gold/40 hover:bg-emerald-light';
+        renderTeacherDashboard();
+      } else {
+        teacherSec.classList.add('hidden');
+        studentSec.classList.remove('hidden');
+        btnStudent.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-gold text-emerald-dark shadow';
+        btnTeacher.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald text-cream border border-gold/40 hover:bg-emerald-light';
+      }
+      hideAlert();
+    }
+
+    // إعداد السحب والإفلات للملف
+    function setupDropZone() {
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-emerald', 'bg-emerald/5');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-emerald', 'bg-emerald/5');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleFileSelect(file);
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleFileSelect(file);
+      });
+    }
+
+    function handleFileSelect(file) {
+      if (file.size > MAX_FILE_BYTES) {
+        showAlert('حجم الملف يتجاوز 6 ميجابايت. يرجى اختيار ملف أصغر أو استخدام رابط خارجي للمشروع.', 'warning');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedFile = {
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          dataUrl: reader.result
+        };
+        renderFilePreview(selectedFile);
+        hideAlert();
+      };
+      reader.onerror = () => {
+        showAlert('حدث خطأ أثناء قراءة الملف، يرجى المحاولة مرة أخرى.', 'error');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderFilePreview(fileObj) {
+      const box = document.getElementById('filePreviewBox');
+      const badge = document.getElementById('fileNameBadge');
+      const content = document.getElementById('filePreviewContent');
+
+      badge.textContent = `${fileObj.name} (${(fileObj.size / 1024).toFixed(1)} KB)`;
+
+      if (fileObj.type.startsWith('image/')) {
+        content.innerHTML = `<img src="${fileObj.dataUrl}" alt="معاينة المشاركة" class="max-h-56 rounded-xl border border-gold/40 object-contain" />`;
+      } else if (fileObj.type.startsWith('video/')) {
+        content.innerHTML = `<video src="${fileObj.dataUrl}" controls class="w-full max-h-56 rounded-xl bg-black"></video>`;
+      } else {
+        content.innerHTML = `
+          <div class="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-xl border border-gold/40">
+            <span class="text-2xl">📄</span>
+            <span class="text-xs font-bold text-emerald-dark">${escapeHtml(fileObj.name)}</span>
+          </div>
+        `;
+      }
+      box.classList.remove('hidden');
+    }
+
+    function clearSelectedFile() {
+      selectedFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('filePreviewBox').classList.add('hidden');
+      document.getElementById('filePreviewContent').innerHTML = '';
+    }
+
+    // إرسال المشاركة وحفظها في LocalStorage
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      const studentName = document.getElementById('studentName').value.trim();
+      const studentClass = document.getElementById('studentClass').value;
+      const category = document.querySelector('input[name="category"]:checked')?.value || CATEGORIES[0];
+      const projectTitle = document.getElementById('projectTitle').value.trim();
+      const projectDesc = document.getElementById('projectDesc').value.trim();
+      const externalLink = document.getElementById('externalLink').value.trim();
+
+      if (!studentName || !projectTitle) {
+        showAlert('يرجى إدخال الاسم الثلاثي للطالبة وعنوان المشاركة.', 'error');
+        return;
+      }
+
+      const now = new Date();
+      const entry = {
+        id: 'AR-' + now.getFullYear().toString().slice(-2) + Math.floor(10000 + Math.random() * 90000),
+        studentName,
+        studentClass,
+        category,
+        projectTitle,
+        projectDesc,
+        externalLink,
+        createdAt: now.toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }),
+        file: selectedFile ? { ...selectedFile } : null
+      };
+
+      const entries = loadEntries();
+      entries.unshift(entry);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        // إذا امتلأت مساحة LocalStorage بسبب ملف كبير، نحفظ بيانات المشاركة النصية واسم الملف فقط
+        entry.file = entry.file ? { name: entry.file.name, type: entry.file.type, size: entry.file.size, dataUrl: null } : null;
+        entries[0] = entry;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      renderCertificate(entry);
+      renderTeacherDashboard();
+      showAlert('أحسنتِ يا مبدعة! تم حفظ مشاركتكِ وإصدار شهادة الشكر والتقدير الفورية.', 'success');
+
+      // تفريغ حقول المشروع فقط لتسهيل المعاينة
+      document.getElementById('projectTitle').value = '';
+      document.getElementById('projectDesc').value = '';
+      document.getElementById('externalLink').value = '';
+      clearSelectedFile();
+    }
+
+    // تحديث شهادة الشكر وإيصال المشاركة
+    function renderCertificate(entry) {
+      document.getElementById('certEmptyState').classList.add('hidden');
+      document.getElementById('certFilledState').classList.remove('hidden');
+
+      document.getElementById('certReceiptId').textContent = entry.id;
+      document.getElementById('certStudentName').textContent = entry.studentName;
+      document.getElementById('certStudentClass').textContent = entry.studentClass;
+      document.getElementById('certCategory').textContent = entry.category;
+      document.getElementById('certProjectTitle').textContent = entry.projectTitle;
+      document.getElementById('certDate').textContent = `تاريخ الإرسال: ${entry.createdAt}`;
+
+      document.getElementById('certWhatsAppBtn').onclick = () => {
+        const msg = [
+          '🌿 *مشاركة في برنامج الاحتفاء باليوم العالمي للغة العربية (١٨ ديسمبر)*',
+          '🏫 متوسطة أم حبيبة وابتدائية قايم العرب — تعليم جازان',
+          `🔖 رقم الإيصال: ${entry.id}`,
+          `👩‍🎓 الاسم الثلاثي: ${entry.studentName}`,
+          `📚 الصف: ${entry.studentClass}`,
+          `💻 المسار: ${entry.category}`,
+          `✨ عنوان المشاركة: ${entry.projectTitle}`,
+          entry.externalLink ? `🔗 رابط المشروع: ${entry.externalLink}` : '',
+          entry.file?.name ? `📎 الملف المرفق: ${entry.file.name}` : '',
+          '—',
+          'بإشراف المعلمة: بدريه غزواني',
+          'وبمتابعة مديرة المدرسة: فاطمة عبد الفتاح'
+        ].filter(Boolean).join('\n');
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    // لوحة متابعة المعلمة: الإحصائيات + البطاقات
+    function renderTeacherDashboard() {
+      const entries = loadEntries();
+      const statsGrid = document.getElementById('statsGrid');
+      const grid = document.getElementById('teacherEntriesGrid');
+
+      // حساب الإحصائيات
+      const countsByCategory = CATEGORIES.reduce((acc, cat) => {
+        acc[cat] = entries.filter((e) => e.category === cat).length;
+        return acc;
+      }, {});
+
+      statsGrid.innerHTML = `
+        <div class="rounded-2xl bg-emerald text-cream p-4 shadow-sm text-center">
+          <p class="text-[11px] text-gold-light font-bold">إجمالي المشاركات</p>
+          <p class="text-2xl font-extrabold mt-1">${entries.length}</p>
+        </div>
+        ${CATEGORIES.map((cat) => `
+          <div class="rounded-2xl bg-white border border-gold/40 p-3.5 shadow-sm text-center flex flex-col justify-center">
+            <p class="text-[11px] text-gray-600 font-bold leading-snug">${cat}</p>
+            <p class="text-xl font-extrabold text-emerald-dark mt-1">${countsByCategory[cat]}</p>
+          </div>
+        `).join('')}
+      `;
+
+      // التصفية
+      const q = (document.getElementById('teacherSearch')?.value || '').trim().toLowerCase();
+      const fClass = document.getElementById('filterClass')?.value || 'all';
+      const fCat = document.getElementById('filterCategory')?.value || 'all';
+
+      const filtered = entries.filter((item) => {
+        const matchClass = fClass === 'all' || item.studentClass === fClass;
+        const matchCat = fCat === 'all' || item.category === fCat;
+        const matchText = !q || `${item.studentName} ${item.projectTitle} ${item.id}`.toLowerCase().includes(q);
+        return matchClass && matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 rounded-2xl border border-dashed border-gold/50 bg-cream/60">
+            <p class="text-sm font-bold text-emerald-dark">لا توجد مشاركات مطابقة حالياً</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        let previewHtml = '';
+        if (item.file?.dataUrl && item.file.type?.startsWith('image/')) {
+          previewHtml = `<img src="${item.file.dataUrl}" alt="${escapeHtml(item.projectTitle)}" class="w-full h-40 object-cover rounded-xl border border-gold/30" />`;
+        } else if (item.file?.dataUrl && item.file.type?.startsWith('video/')) {
+          previewHtml = `<video src="${item.file.dataUrl}" controls class="w-full h-40 rounded-xl bg-black"></video>`;
+        } else if (item.file?.name) {
+          previewHtml = `<div class="px-3 py-2 rounded-xl bg-cream border border-gold/30 text-xs font-bold text-emerald-dark truncate">📎 ${escapeHtml(item.file.name)}</div>`;
+        }
+
+        return `
+          <article class="rounded-2xl border border-gold/40 bg-cream/50 p-4 flex flex-col justify-between gap-3 shadow-sm">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-emerald-dark">${escapeHtml(item.studentName)}</h3>
+                  <p class="text-xs font-bold text-gold-dark">${escapeHtml(item.studentClass)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg bg-emerald/10 text-emerald text-[10px] font-bold shrink-0" dir="ltr">${escapeHtml(item.id)}</span>
+              </div>
+              <p class="text-[11px] font-bold text-gray-600 bg-white/80 inline-block px-2.5 py-0.5 rounded-full border border-gold/30">${escapeHtml(item.category)}</p>
+              <p class="text-xs font-extrabold text-emerald-dark">${escapeHtml(item.projectTitle)}</p>
+              ${item.projectDesc ? `<p class="text-xs text-gray-600 leading-relaxed">${escapeHtml(item.projectDesc)}</p>` : ''}
+              ${previewHtml}
+              ${item.externalLink ? `<a href="${escapeHtml(item.externalLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-emerald hover:underline">🔗 فتح رابط المشروع</a>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-gold/25 text-[11px]">
+              <span class="text-gray-500">${escapeHtml(item.createdAt || '')}</span>
+              <button type="button" onclick="deleteSubmission('${item.id}')" class="font-bold text-red-700 hover:underline">
+                حذف
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function deleteSubmission(id) {
+      const entries = loadEntries().filter((e) => e.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      renderTeacherDashboard();
+      showAlert('تم حذف المشاركة من السجل.', 'success');
+    }
+
+    function clearAllSubmissions() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTeacherDashboard();
+      showAlert('تم مسح جميع المشاركات المحفوظة محلياً.', 'warning');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(loadEntries(), null, 2)], { type: 'application/json' });
+      downloadBlob(blob, 'arabic-day-tech-submissions.json');
+    }
+
+    function exportCSV() {
+      const entries = loadEntries();
+      const headers = ['ID', 'StudentName', 'Class', 'Category', 'ProjectTitle', 'Description', 'ExternalLink', 'FileName', 'CreatedAt'];
+      const rows = entries.map((e) => [
+        e.id, e.studentName, e.studentClass, e.category, e.projectTitle, e.projectDesc || '', e.externalLink || '', e.file?.name || '', e.createdAt || ''
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), 'arabic-day-tech-submissions.csv');
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showAlert(message, type = 'success') {
+      const box = document.getElementById('alertBox');
+      const styles = {
+        success: 'bg-emerald-50 text-emerald-dark border-emerald/40',
+        warning: 'bg-amber-50 text-gold-dark border-gold',
+        error: 'bg-red-50 text-red-800 border-red-300'
+      };
+      box.className = `no-print rounded-2xl px-4 py-3 text-sm font-bold border shadow-sm ${styles[type] || styles.success}`;
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      document.getElementById('alertBox').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
